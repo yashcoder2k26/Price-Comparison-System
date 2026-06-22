@@ -2,7 +2,6 @@ import serpapi
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
-from streamlit import columns
 
 
 def compare_price(name):
@@ -35,13 +34,13 @@ price_list=[]
 if name is not None:
     if st.sidebar.button("Compare Price"):
         shopping_results=compare_price(name)
-        lowest_price=float(shopping_results[0].get('price')[1:])
+        lowest_price=float(shopping_results[0].get('price')[1:].replace(",",""))
         lowest_price_index=0
         st.sidebar.image(shopping_results[0].get('thumbnail'),width=200)
         for i in range(int(options)):
-            current_price = float(shopping_results[i].get('price')[1:])
+            current_price = float(shopping_results[i].get('price')[1:].replace(",",""))
             company_list.append(shopping_results[i].get('source'))
-            price_list.append(float(shopping_results[i].get('price')[1:]))
+            price_list.append(float(shopping_results[i].get('price')[1:].replace(",","")))
 
             st.title(f"Option{i+1}")
             col1,col2=st.columns(2)
